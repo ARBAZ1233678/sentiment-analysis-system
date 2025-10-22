@@ -1,0 +1,46 @@
+# Sentiment Analysis Configuration
+
+models:
+  vader:
+    enabled: true
+    positive_threshold: 0.05
+    negative_threshold: -0.05
+
+  textblob:
+    enabled: false
+    positive_threshold: 0.1
+    negative_threshold: -0.1
+
+  transformer:
+    enabled: true
+    model_name: distilbert-base-multilingual-cased
+    max_length: 512
+    batch_size: 32
+
+preprocessing:
+  lowercase: true
+  remove_urls: true
+  remove_mentions: true
+  remove_hashtags: false
+  remove_emojis: false
+
+languages:
+  supported:
+    - en  # English
+    - es  # Spanish
+    - fr  # French
+    - de  # German
+    - it  # Italian
+    - pt  # Portuguese
+    - nl  # Dutch
+    - ru  # Russian
+    - zh  # Chinese
+    - ja  # Japanese
+    - ko  # Korean
+    - ar  # Arabic
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  workers: 4
+  cors_enabled: true
